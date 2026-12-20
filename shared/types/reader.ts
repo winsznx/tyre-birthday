@@ -1,6 +1,9 @@
 export const CONFIDENCE_LEVELS = ['high', 'medium', 'low'] as const;
 export type Confidence = (typeof CONFIDENCE_LEVELS)[number];
 
+/** What the read-rate gate decided: how far the app trusts a photo read. */
+export type ReadMode = 'photo-first' | 'photo-check' | 'typed-first';
+
 export const NO_DATE_PROBLEMS = [
   'no_date_code_visible',
   'partial_code_only',

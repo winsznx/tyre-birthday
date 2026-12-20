@@ -15,6 +15,8 @@ const MONTH_NAMES = [
   'December',
 ];
 
+const SHORT_MONTH_LENGTH = 3;
+
 const count = (n: number, unit: string): string => `${n} ${unit}${n === 1 ? '' : 's'}`;
 
 export const isUnderOneMonth = ({ years, months }: Span): boolean => years === 0 && months === 0;
@@ -33,8 +35,6 @@ export const formatDate = ({ year, month, day }: CivilDate): string =>
   `${day} ${MONTH_NAMES[month - 1]} ${year}`;
 
 export const formatWeek = (week: number): string => String(week).padStart(2, '0');
-
-const SHORT_MONTH_LENGTH = 3;
 
 export const formatShortDate = ({ year, month, day }: CivilDate): string =>
   `${day} ${MONTH_NAMES[month - 1]?.slice(0, SHORT_MONTH_LENGTH)} ${year}`;

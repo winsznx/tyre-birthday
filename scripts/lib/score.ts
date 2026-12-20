@@ -1,9 +1,7 @@
-import type { CheckedReading } from '../../shared/types/reader';
+import type { CheckedReading, ReadMode } from '../../shared/types/reader';
 import { NO_DATE_HERE, UNREADABLE } from './truth';
 
 export type Outcome = 'correct' | 'wrong' | 'missed' | 'correct-none' | 'false-find' | 'left-out';
-
-export type ReadMode = 'photo-first' | 'photo-check' | 'typed-first';
 
 export interface ScoredRead {
   outcome: Outcome;
