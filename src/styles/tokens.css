@@ -1,0 +1,24 @@
+:root {
+  --ink: #111111;
+  --paper: #ffffff;
+  --grey-700: #4a4a48;
+  --grey-300: #d6d6d2;
+  --grey-100: #f3f3f0;
+  --mark: #ffd400;
+
+  --font-claim: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-text: Barlow, system-ui, Arial, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius: 4px;
+  --border: 1.5px solid var(--ink);
+}

@@ -1,0 +1,7 @@
+dist/
+.astro/
+.vercel/
+internal/
+package-lock.json
+*.astro
+evidence/

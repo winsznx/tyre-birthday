@@ -1,0 +1,15 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "include": [
+    ".astro/types.d.ts",
+    "src",
+    "shared",
+    "server",
+    "api",
+    "scripts",
+    "tests",
+    "*.config.ts"
+  ],
+  "exclude": ["dist"],
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react", "types": ["node"] }
+}
