@@ -2,7 +2,7 @@
 
 **Tyre Birthday reads the date code on a tyre's sidewall and tells you the week it was made.**
 
-[![CI](https://github.com/winsznx/tyre-birthday/actions/workflows/ci.yml/badge.svg)](https://github.com/winsznx/tyre-birthday/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-111111)](LICENSE)
+[![CI](https://github.com/winsznx/tyre-birthday/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/winsznx/tyre-birthday/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-111111)](LICENSE)
 
 Every tyre carries four digits at the end of a long code on its side: the week it was made, then the year. 2319 is week 23 of 2019. They are moulded black on black and easy to miss. Tyre Birthday finds them in one photo, asks you to confirm them, and works out the tyre's age against FRSC's four-year line.
 
