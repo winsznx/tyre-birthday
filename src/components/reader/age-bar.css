@@ -1,0 +1,74 @@
+.age-bar {
+  position: relative;
+  height: 104px;
+  margin-inline: 8px;
+  font: 400 14px/20px var(--font-text);
+  white-space: nowrap;
+}
+
+.age-bar > * {
+  position: absolute;
+}
+
+.age-bar__frsc-label {
+  top: 0;
+  left: 0;
+  padding-right: 8px;
+  text-align: right;
+}
+
+.age-bar__makers {
+  top: 0;
+  height: 52px;
+  padding-left: 8px;
+  background: var(--grey-100);
+  color: var(--grey-700);
+}
+
+.age-bar__frsc-line {
+  top: 0;
+  width: 2px;
+  height: 52px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.age-bar__axis {
+  top: 51px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--ink);
+}
+
+.age-bar__tick {
+  top: 52px;
+  width: 1px;
+  height: 6px;
+  background: var(--ink);
+}
+
+.age-bar__tick b {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.age-bar__dot {
+  top: 45px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--mark);
+}
+
+.age-bar__this {
+  top: 82px;
+  left: clamp(28px, var(--at), calc(100% - 40px));
+  font-weight: 600;
+  transform: translateX(-50%);
+}
