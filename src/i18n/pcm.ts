@@ -91,6 +91,7 @@ export const pcm: Record<StringKey, string> = {
   'card.read': 'Check',
   'card.replace': 'Change',
   'card.remove': 'Comot',
+  'card.week': 'week {ww} of {yyyy}',
   'card.past': 'e don pass the line with {span}',
   'card.inside': 'e never reach the line',
   'card.summary': '{k} out of {n} tyre wey we check don pass FRSC four-year line.',

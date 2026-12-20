@@ -1,0 +1,23 @@
+.top-bar__links {
+  display: flex;
+  gap: 20px;
+}
+
+.top-bar__links .text-button {
+  font-size: 14px;
+}
+
+.language {
+  display: flex;
+  gap: 12px;
+}
+
+.language .text-button {
+  min-width: 24px;
+  font-weight: 400;
+}
+
+.language .text-button[aria-pressed='true'] {
+  font-weight: 600;
+  text-decoration: underline;
+}

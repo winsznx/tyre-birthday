@@ -89,6 +89,7 @@ export const en = {
   'card.read': 'Read',
   'card.replace': 'Replace',
   'card.remove': 'Remove',
+  'card.week': 'week {ww} of {yyyy}',
   'card.past': 'past the line by {span}',
   'card.inside': 'inside the line',
   'card.summary': "{k} of {n} read tyres are past FRSC's four-year line.",

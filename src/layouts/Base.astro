@@ -1,13 +1,16 @@
 ---
+import { TopBar } from '../components/app/TopBar';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
 interface Props {
   title: string;
   description: string;
+  /** The screens a person uses at a stand are in both languages. */
+  bilingual?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, bilingual = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,9 +23,7 @@ const { title, description } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <header class="top-bar gutter">
-      <a class="wordmark" href="/">Tyre Birthday</a>
-    </header>
+    <TopBar client:load bilingual={bilingual} />
     <slot />
   </body>
 </html>

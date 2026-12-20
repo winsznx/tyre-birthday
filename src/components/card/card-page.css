@@ -1,0 +1,154 @@
+.card-page {
+  padding-block: 16px 64px;
+}
+
+.card-page--empty {
+  max-width: 480px;
+}
+
+.vehicle-name {
+  display: block;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.vehicle-name input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  padding-inline: 12px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--grey-100);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.vehicle-name input::placeholder {
+  color: var(--grey-700);
+}
+
+.vehicle-card {
+  margin-top: 24px;
+  border: var(--border);
+}
+
+.vehicle-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tyre-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 16px;
+  padding: 12px 16px 4px;
+  border-bottom: 1px solid var(--grey-300);
+}
+
+.tyre-row > * {
+  margin: 0;
+}
+
+.tyre-row__position {
+  font: 600 17px/24px var(--font-text);
+}
+
+.tyre-row__age {
+  font: 700 24px/24px var(--font-claim);
+  text-align: right;
+}
+
+.tyre-row__detail {
+  grid-column: 1 / -1;
+  color: var(--grey-700);
+}
+
+.tyre-row__position + .tyre-row__detail {
+  grid-column: 2;
+}
+
+.tyre-row__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 24px;
+}
+
+.tyre-row__actions .text-button {
+  min-width: 44px;
+  justify-content: flex-start;
+  font-size: 14px;
+}
+
+.vehicle-card__summary {
+  padding: 16px;
+}
+
+.vehicle-card__summary p {
+  margin: 0;
+}
+
+.vehicle-card__count {
+  font: 600 26px/1.1 var(--font-claim);
+  text-wrap: balance;
+}
+
+.vehicle-card__summary p + p {
+  margin-top: 8px;
+}
+
+.vehicle-card__summary .vehicle-card__date {
+  color: var(--grey-700);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.card-page__share {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.card-picture {
+  display: none;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--grey-300);
+}
+
+.clear-card {
+  display: grid;
+  gap: 8px;
+}
+
+.clear-card p {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .card-page:not(.card-page--empty) {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: start;
+    column-gap: 24px;
+  }
+
+  .card-page__tyres {
+    grid-column: 1 / 8;
+  }
+
+  .card-page__share {
+    grid-column: 8 / 13;
+    margin-top: 0;
+    padding-left: 24px;
+  }
+
+  .card-picture {
+    display: block;
+  }
+}
