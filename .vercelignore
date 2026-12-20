@@ -16,3 +16,5 @@ playwright-report
 task_plan.md
 findings.md
 progress.md
+coverage
+.DS_Store

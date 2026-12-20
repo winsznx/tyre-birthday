@@ -43,6 +43,7 @@
     "test": "vitest run",
     "photos:prep": "tsx scripts/photos-prep.ts",
     "eval:gate": "tsx scripts/gate.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "deploy": "vercel deploy --prod --env BUILD_COMMIT=$(git rev-parse --short HEAD)"
   }
 }
