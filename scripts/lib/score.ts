@@ -1,39 +1,29 @@
-import type { CheckedReading, ReadMode } from '../../shared/types/reader';
+import type { Outcome, RunResult, Score } from '../../shared/types/evidence';
+import type { ReadMode } from '../../shared/types/reader';
 import { NO_DATE_HERE, UNREADABLE } from './truth';
-
-export type Outcome = 'correct' | 'wrong' | 'missed' | 'correct-none' | 'false-find' | 'left-out';
 
 export interface ScoredRead {
   outcome: Outcome;
-  result: CheckedReading;
-}
-
-export interface Score {
-  dated: number;
-  correct: number;
-  wrong: number;
-  missed: number;
-  confidentWrong: number;
-  correctNone: number;
-  falseFind: number;
-  falseFindHigh: number;
-  leftOut: number;
-  readRate: number;
+  result: RunResult;
 }
 
 const PHOTO_FIRST_RATE = 0.8;
 const PHOTO_CHECK_RATE = 0.5;
+const LEAST_TRUSTING_FIRST: ReadMode[] = ['typed-first', 'photo-check', 'photo-first'];
 
-export const outcomeOf = (trueCode: string, result: CheckedReading): Outcome => {
+export const outcomeOf = (trueCode: string, result: RunResult): Outcome => {
   const found = result.outcome === 'read';
   if (trueCode === UNREADABLE) return 'left-out';
-  if (trueCode === NO_DATE_HERE) return found ? 'false-find' : 'correct-none';
+  if (trueCode === NO_DATE_HERE) {
+    if (result.outcome === 'error') return 'left-out';
+    return found ? 'false-find' : 'correct-none';
+  }
   if (!found) return 'missed';
   return result.dateCode === trueCode ? 'correct' : 'wrong';
 };
 
 export const scoreReads = (reads: ScoredRead[]): Score => {
-  const count = (outcome: Outcome, matches: (result: CheckedReading) => boolean = () => true) =>
+  const count = (outcome: Outcome, matches: (result: RunResult) => boolean = () => true) =>
     reads.filter((read) => read.outcome === outcome && matches(read.result)).length;
 
   const correct = count('correct');
@@ -57,4 +47,14 @@ export const scoreReads = (reads: ScoredRead[]): Score => {
 export const modeFor = ({ readRate, confidentWrong, falseFindHigh }: Score): ReadMode => {
   if (readRate < PHOTO_CHECK_RATE || confidentWrong >= 2 || falseFindHigh > 0) return 'typed-first';
   return readRate >= PHOTO_FIRST_RATE && confidentWrong === 0 ? 'photo-first' : 'photo-check';
+};
+
+export const leastTrusting = (...modes: ReadMode[]): ReadMode =>
+  LEAST_TRUSTING_FIRST.find((mode) => modes.includes(mode)) ?? 'typed-first';
+
+export const median = (values: number[]): number => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = sorted.length / 2;
+  const [low = 0, high = low] = sorted.slice(Math.ceil(middle) - 1, Math.floor(middle) + 1);
+  return Math.round((low + high) / 2);
 };
