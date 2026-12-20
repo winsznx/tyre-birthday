@@ -1,0 +1,25 @@
+name: Something is wrong
+description: A wrong date, a read that failed, or a screen that broke
+body:
+  - type: input
+    id: digits
+    attributes:
+      label: The digits on the tyre
+      description: Read them by eye. Leave this empty if the problem isn't about a read.
+      placeholder: '2319'
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and browser
+      placeholder: Android 14, Chrome
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: If you attach a photo, check that it shows no faces, number plates or phone numbers.
