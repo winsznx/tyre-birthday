@@ -49,6 +49,7 @@ npm test
 | `npm run test:e2e` | Browser tests in Chromium. Run `npx playwright install chromium-headless-shell` first. |
 | `npm run photos:prep -- <originals> <output>` | Cleans and renames photos |
 | `npm run eval:gate -- <model> <prompt version>` | Runs the read-rate gate. Needs your own key as `GEMINI_API_KEY_EVAL` in `.env.local`. |
+| `npm run eval:street -- <city>` | Runs the thirty-tyre street run with the model the gate chose and writes `evidence/street-run.json` |
 | `npm run deploy` | Deploys the folder to production with the Vercel CLI |
 
 ## API
@@ -74,15 +75,17 @@ api/        the two function entry points
 server/     the model call, the answer checks, the request checks
 shared/     the decoder and the vehicle card, with no network
 src/        the site
-scripts/    photo preparation and the read-rate gate
+scripts/    photo preparation, the read-rate gate and the street run
 evidence/   what was measured, and the decisions made from it
 tests/      unit, function and browser tests
 ```
 
 ## Not finished
 
-- The read-rate gate has not run yet, so no read rate is published.
-- The method page is the only page so far. The decoder, the reader function, the age bar and the vehicle card logic are built and tested.
+- The read-rate gate has not run yet, so no read rate is published and the site is not live.
+- The screens that take a photo and confirm the digits wait for the gate's result. The reader function, the checks, the decoder, the verdict card and the rules that join them are built and tested.
+- The first page and the sample photos are not built.
+- The street run has not been recorded. `/results` says so.
 
 ## Limits
 
@@ -90,6 +93,8 @@ It reads the date, not the tyre's condition. On some fitted tyres the date faces
 
 ## Credits
 
-Astro, React, TypeScript, Zod, Barlow and Barlow Condensed (SIL Open Font License, via Fontsource), Google Gemini API and Gen AI SDK, Vercel and its Firewall SDK, Vitest, Playwright, ESLint, Prettier, sharp, tsx, GitHub Actions. Code written with Claude Code as coding assistant.
+Astro, React, TypeScript, Zod, Barlow and Barlow Condensed (SIL Open Font License, via Fontsource), Google Gemini API and Gen AI SDK, Vercel and its Firewall SDK, Vitest, Playwright, ESLint, Prettier, sharp, tsx, Vite PWA, GitHub Actions. Code written with Claude Code as coding assistant.
 
-MIT licence.
+## Contributing
+
+[How to contribute](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), [security](SECURITY.md), [changelog](CHANGELOG.md). MIT licence.
