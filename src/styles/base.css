@@ -66,6 +66,12 @@ a {
   padding-inline: 20px;
 }
 
+.label {
+  font: 600 13px/16px var(--font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .button,
 .text-button {
   display: inline-flex;

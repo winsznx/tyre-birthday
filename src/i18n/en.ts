@@ -69,6 +69,7 @@ export const en = {
   'verdict.share': 'Share',
   'verdict.shareText':
     'This tyre was made in week {ww} of {yyyy}. It is {age} old. Read yours: {url}',
+  'verdict.copied': 'Copied. Paste it anywhere.',
   'verdict.srcPhoto': 'Digits confirmed from a photo.',
   'verdict.srcTyped': 'Digits typed.',
   'verdict.srcSample': 'Digits from a sample photo.',

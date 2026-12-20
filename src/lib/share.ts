@@ -23,3 +23,19 @@ export const sharePicture = async (canvas: HTMLCanvasElement, fileName: string) 
     if (!isCancelled(error)) download(file);
   });
 };
+
+const copy = async (text: string): Promise<'copied'> => {
+  await navigator.clipboard.writeText(text);
+  return 'copied';
+};
+
+/** Copies the words where there is no share sheet, which is most laptops. */
+export const shareText = async (text: string): Promise<'shared' | 'copied' | 'cancelled'> => {
+  if (!navigator.share) return copy(text);
+  try {
+    await navigator.share({ text });
+    return 'shared';
+  } catch (error) {
+    return isCancelled(error) ? 'cancelled' : copy(text);
+  }
+};

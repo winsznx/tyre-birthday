@@ -71,6 +71,7 @@ export const pcm: Record<StringKey, string> = {
   'verdict.share': 'Share',
   'verdict.shareText':
     'Dem make dis tyre for week {ww} of {yyyy}. E don reach {age}. Check your own: {url}',
+  'verdict.copied': 'E don copy. Paste am anywhere.',
   'verdict.srcPhoto': 'You confirm the numbers from photo.',
   'verdict.srcTyped': 'You type the numbers.',
   'verdict.srcSample': 'Numbers from sample photo.',
