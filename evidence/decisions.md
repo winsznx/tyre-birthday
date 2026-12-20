@@ -21,6 +21,8 @@ One sidewall photo from Wikipedia, not one of ours, so this says nothing about t
 | `gemini-3.5-flash-lite` | 10 | 9, in 1.5 to 2.8 seconds | 1 | 0 |
 | `gemini-3.8-flash` | 8 | 0 | 4 | 4: two answered after 32 and 119 seconds, two were cut off at 20 |
 
+A second try at 11:25 WAT: `gemini-3.8-flash` was refused twice and ran past 20 seconds twice.
+
 One further read on each model used a second photo: Flash-Lite answered in 1.2 seconds, 3.8 Flash was refused as overloaded.
 
 ### What changed because of these checks
