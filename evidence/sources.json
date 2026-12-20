@@ -1,0 +1,50 @@
+{
+  "frscSurvey": {
+    "expiredShare": 40,
+    "tyresChecked": "124,000",
+    "published": 2022,
+    "url": "https://frsc.gov.ng/wp-content/uploads/2022/06/Conditions-of-Vehicle-Tyres-on-Nigerian-Roads.pdf"
+  },
+  "lines": [
+    {
+      "line": "FRSC's line",
+      "years": "4 years",
+      "from": "Date of manufacture",
+      "source": "FRSC's Corps Public Education Officer to the News Agency of Nigeria, 9 October 2020",
+      "url": "https://www.vanguardngr.com/2020/10/fake-worn-out-tyres-major-causes-of-road-crash-frsc/",
+      "note": "Stated by officials in the press. We have found no regulation text, and tyre makers do not use it."
+    },
+    {
+      "line": "Makers' yearly check",
+      "years": "after 5 years",
+      "from": "First use",
+      "source": "Michelin",
+      "url": "https://www.michelin.co.uk/auto/advice/change-tyres/how-long-do-tyres-last",
+      "note": "Counted from use, not from manufacture. A tyre cannot have been in use longer than it has existed, so the band on the age bar starts at 5."
+    },
+    {
+      "line": "Makers' replacement",
+      "years": "10 years",
+      "from": "Date of manufacture",
+      "source": "Michelin and Continental",
+      "url": "https://www.continental-tires.com/products/b2c/tire-knowledge/replacing-tires/",
+      "note": "Continental adds that it knows of no technical data supporting a specific age."
+    },
+    {
+      "line": "Vehicle makers",
+      "years": "6 years",
+      "from": "Tyre age",
+      "source": "Ford",
+      "url": "https://ford.com/support/how-tos/owner-resources/vehicle-maintenance/how-often-should-i-replace-my-tires",
+      "note": "Not shown on the age bar."
+    },
+    {
+      "line": "UK retail",
+      "years": "sold as new up to 5 years",
+      "from": "Date of production",
+      "source": "Kwik Fit",
+      "url": "https://www.kwik-fit.com/tyre-age.asp",
+      "note": "A tyre can be sold as new in the UK at an age FRSC's line already counts as past."
+    }
+  ]
+}

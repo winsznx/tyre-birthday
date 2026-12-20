@@ -82,7 +82,7 @@ tests/      unit, function and browser tests
 ## Not finished
 
 - The read-rate gate has not run yet, so no read rate is published.
-- The site has no pages yet. The decoder, the reader function and the vehicle card logic are built and tested.
+- The method page is the only page so far. The decoder, the reader function, the age bar and the vehicle card logic are built and tested.
 
 ## Limits
 

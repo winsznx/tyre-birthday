@@ -1,0 +1,162 @@
+---
+import { READER } from '../../server/settings';
+import sources from '../../evidence/sources.json';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Method: Tyre Birthday"
+  description="How Tyre Birthday works out the week a tyre was made, and where each number comes from."
+>
+  <main class="gutter method">
+    <h1>How the age is worked out</h1>
+    <p>The model reads. You confirm. Code computes.</p>
+
+    <section>
+      <h2>The code on the tyre</h2>
+      <p>
+        The date is the last group of the long code that starts with DOT. Four digits: the week,
+        then the year. 2319 is week 23 of 2019.
+      </p>
+      <p>
+        Week 01 is the year's first full week, Sunday to Saturday. That rule comes from US
+        regulation <a href="https://www.law.cornell.edu/cfr/text/49/574.5">49 CFR 574.5</a>. The age
+        is counted in full years and months from the Sunday of that week.
+      </p>
+      <p>
+        One side of a tyre carries the full code. The other side may leave the date out, so a photo
+        can show a code and no date.
+      </p>
+    </section>
+
+    <section>
+      <h2>What the reader does</h2>
+      <ol>
+        <li>
+          A vision model, <code>{READER.model}</code> with prompt {READER.promptVersion}, looks for
+          the four digits in your photo.
+        </li>
+        <li>
+          Plain code checks the answer. An impossible week, a date that hasn't happened, or digits
+          that disagree with the full code lower its confidence.
+        </li>
+        <li>You confirm or correct the digits. No age from a photo is shown before that.</li>
+        <li>The age is arithmetic. It runs on your phone.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The lines on the age bar</h2>
+      <dl>
+        {
+          sources.lines.map(({ line, years, from, source, url, note }) => (
+            <div>
+              <dt>
+                {line}: {years}
+              </dt>
+              <dd>
+                Counted from: {from.toLowerCase()}. Source: <a href={url}>{source}</a>. {note}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2>Numbers that are not settled</h2>
+      <ul>
+        <li>Four years is FRSC's line. It is not a property of the tyre.</li>
+        <li>
+          FRSC counted {sources.frscSurvey.expiredShare}% of more than {sources.frscSurvey
+            .tyresChecked} tyres as expired. It is <a href={sources.frscSurvey.url}>one survey</a>,
+          published in {sources.frscSurvey.published}. The paper doesn't state the cut-off it used or
+          its dates.
+        </li>
+        <li>
+          A maker that numbers weeks another way shifts the date by up to six days. The age shown
+          changes only near the end of a month.
+        </li>
+        <li>
+          Week 53 exists only in some years. A tyre stamped 53 in another year is dated to that
+          year's last week.
+        </li>
+        <li>
+          Three digits mean the tyre was made before July 2000. The digits don't give the decade, so
+          the card shows the latest possible year and says "at least".
+        </li>
+        <li>A four-digit code ending in 99 is 1999. Makers could start using four digits that July.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Your photos and data</h2>
+      <p>
+        Photos are sent to Google's Gemini API to be read. Tyre Birthday keeps no photo and no
+        personal data. The vehicle card lives only in your browser.
+      </p>
+      <p>
+        On Google's free tier, Google may use submitted content to improve its products.
+      </p>
+    </section>
+
+    <section id="credits">
+      <h2>Credits</h2>
+      <p>
+        Astro, React, TypeScript, Zod, Barlow and Barlow Condensed (SIL Open Font License, via
+        Fontsource), Google Gemini API and Gen AI SDK, Vercel and its Firewall SDK, Vitest,
+        Playwright, ESLint, Prettier, sharp, tsx, GitHub Actions. Code written with Claude Code as
+        coding assistant.
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .method {
+    max-width: calc(68ch + 144px);
+    padding-block: 24px 64px;
+  }
+
+  .method > * {
+    max-width: 68ch;
+  }
+
+  section {
+    margin-top: 48px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  p,
+  ol,
+  ul,
+  dl {
+    margin: 12px 0 0;
+  }
+
+  ol,
+  ul {
+    padding-left: 20px;
+  }
+
+  li + li,
+  dl > div + div {
+    margin-top: 12px;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  code {
+    font: inherit;
+    font-weight: 600;
+  }
+</style>
