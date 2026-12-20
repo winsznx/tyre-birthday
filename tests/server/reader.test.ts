@@ -25,9 +25,9 @@ const settingsWith = (respond: (request: Request) => Response | Promise<Response
   const requests: Request[] = [];
   const settings: ReaderSettings = {
     apiKey: 'test',
-    model: 'gemini-3.8-flash',
+    model: 'gemini-3.5-flash-lite',
     promptVersion: 'p1',
-    thinkingLevel: 'low',
+    thinkingLevel: 'minimal',
     timeLimitMs: 200,
     fetch: async (input, init) => {
       const request = new Request(input, init);
@@ -46,9 +46,9 @@ describe('reader call', () => {
     expect(requests).toHaveLength(1);
     const body: unknown = await requests[0]?.json();
     expect(body).toMatchObject({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-3.5-flash-lite',
       store: false,
-      generation_config: { thinking_level: 'low' },
+      generation_config: { thinking_level: 'minimal' },
       input: [
         { type: 'text', text: 'Read the date code on this tyre.' },
         { type: 'image', data: '/9j/', mime_type: 'image/jpeg', resolution: 'high' },

@@ -8,9 +8,8 @@ import { ReaderError, readSidewall, type Reading } from '../../server/reader';
 const BETWEEN_PHOTOS_MS = 4_000;
 const AFTER_REFUSAL_MS = 30_000;
 
-/** The lowest level each model accepts, from its Gemini API page. */
+/** Candidate models and the lowest thinking level each accepts, from its Gemini API page. */
 const THINKING_LEVELS = {
-  'gemini-3.8-flash': 'low',
   'gemini-3.5-flash-lite': 'minimal',
 } as const;
 

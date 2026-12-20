@@ -40,3 +40,15 @@ One host: Vercel. The site is static and the reader is one Vercel Function on No
 - Vercel's own rate limiting counts 8 reads in 60 seconds per address. Counters are kept per region. If the limiter fails, the read goes through and the failure is logged.
 - The function accepts a photo only from a page on its own host.
 - Deploys run from the project folder with the Vercel CLI. There is no Git integration.
+
+## Model, 20 Dec 2026
+
+`gemini-3.8-flash` is out. In 13 tries on the free tier it never answered inside the 20 second limit. The gate runs on `gemini-3.5-flash-lite` alone.
+
+## Keys, 20 Dec 2026
+
+The live key is on Google's free tier, where Google may use submitted content to improve its products. The method page says so.
+
+## Rate limit, 20 Dec 2026
+
+The Vercel Firewall rule is published: 8 reads in 60 seconds per address.
