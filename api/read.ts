@@ -1,7 +1,7 @@
-import { isOverLimit } from '../server/rate-limit';
-import { createReadHandler } from '../server/read-handler';
-import { readSidewall } from '../server/reader';
-import { READER, readsEnabled } from '../server/settings';
+import { isOverLimit } from '../server/rate-limit.js';
+import { createReadHandler } from '../server/read-handler.js';
+import { readSidewall } from '../server/reader.js';
+import { READER, readsEnabled } from '../server/settings.js';
 
 const handle = createReadHandler({
   readsEnabled,

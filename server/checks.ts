@@ -1,6 +1,6 @@
-import { decodeTyre, type CivilDate } from '../shared/decoder';
-import type { CheckedReading, Confidence, DateBox, NoDateProblem } from '../shared/types/reader';
-import type { ModelAnswer } from './model-answer';
+import { decodeTyre, type CivilDate } from '../shared/decoder/index.js';
+import type { CheckedReading, Confidence, DateBox, NoDateProblem } from '../shared/types/reader.js';
+import type { ModelAnswer } from './model-answer.js';
 
 const ALLOWED_TIN_SYMBOLS = /^[ABCDEFHJKLMNPRTUVWXY0-9]+$/;
 const BOX_SCALE = 1000;

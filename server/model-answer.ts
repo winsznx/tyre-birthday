@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CONFIDENCE_LEVELS, NO_DATE_PROBLEMS } from '../shared/types/reader';
+import { CONFIDENCE_LEVELS, NO_DATE_PROBLEMS } from '../shared/types/reader.js';
 
 const PROBLEMS = ['none', 'not_a_tyre', ...NO_DATE_PROBLEMS] as const;
 

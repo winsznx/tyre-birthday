@@ -1,7 +1,7 @@
-import { civilDateOf, type CivilDate } from '../shared/decoder';
-import type { ReadAnswer } from '../shared/types/reader';
-import { ReaderError, type Reading } from './reader';
-import { MAX_PHOTO_BYTES, RATE_LIMIT_WINDOW_SECONDS, READER } from './settings';
+import { civilDateOf, type CivilDate } from '../shared/decoder/index.js';
+import type { ReadAnswer } from '../shared/types/reader.js';
+import { ReaderError, type Reading } from './reader.js';
+import { MAX_PHOTO_BYTES, RATE_LIMIT_WINDOW_SECONDS, READER } from './settings.js';
 
 export interface ReadDependencies {
   readsEnabled: () => boolean;

@@ -1,4 +1,4 @@
-import type { PromptVersion } from './prompts';
+import type { PromptVersion } from './prompts.js';
 
 /** Set by the read-rate gate: evidence/gate/decision.md. */
 export const READER: { model: string; promptVersion: PromptVersion; thinkingLevel: string } = {

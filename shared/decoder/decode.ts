@@ -5,8 +5,8 @@ import {
   sundayOfWeek,
   type CivilDate,
   type Span,
-} from './calendar';
-import { cleanDateCode, type CleanError } from './clean';
+} from './calendar.js';
+import { cleanDateCode, type CleanError } from './clean.js';
 
 export const FRSC_LINE_YEARS = 4;
 
@@ -55,7 +55,7 @@ const frscLineFor = (codeDate: CivilDate, today: CivilDate): DecodedTyre['frscLi
 
 export const decodeTyre = (text: string, today: CivilDate): DecodeResult => {
   const cleaned = cleanDateCode(text);
-  if (!cleaned.ok) return cleaned;
+  if ('error' in cleaned) return cleaned;
 
   const { code } = cleaned;
   const week = Number(code.slice(0, 2));

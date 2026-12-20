@@ -1,5 +1,5 @@
 import { checkRateLimit } from '@vercel/firewall';
-import { RATE_LIMIT_ID } from './settings';
+import { RATE_LIMIT_ID } from './settings.js';
 
 const LIMITER_TIMEOUT_MS = 1_000;
 

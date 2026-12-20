@@ -11,5 +11,12 @@
     "*.config.ts"
   ],
   "exclude": ["dist"],
-  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "react", "types": ["node"] }
+  "compilerOptions": {
+    "strict": true,
+    "target": "es2023",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "types": ["node"]
+  }
 }

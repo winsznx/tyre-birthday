@@ -1,4 +1,4 @@
-import type { CivilDate, Span } from './calendar';
+import type { CivilDate, Span } from './calendar.js';
 
 const MONTH_NAMES = [
   'January',

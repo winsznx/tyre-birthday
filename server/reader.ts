@@ -1,10 +1,10 @@
 import { Buffer } from 'node:buffer';
 import { GoogleGenAI } from '@google/genai';
-import type { CivilDate } from '../shared/decoder';
-import type { CheckedReading } from '../shared/types/reader';
-import { checkModelAnswer } from './checks';
-import { modelAnswerJsonSchema, modelAnswerSchema, type ModelAnswer } from './model-answer';
-import { systemInstruction, USER_TEXT, type PromptVersion } from './prompts';
+import type { CivilDate } from '../shared/decoder/index.js';
+import type { CheckedReading } from '../shared/types/reader.js';
+import { checkModelAnswer } from './checks.js';
+import { modelAnswerJsonSchema, modelAnswerSchema, type ModelAnswer } from './model-answer.js';
+import { systemInstruction, USER_TEXT, type PromptVersion } from './prompts.js';
 
 export const MODEL_TIME_LIMIT_MS = 20_000;
 

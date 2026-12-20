@@ -1,4 +1,4 @@
-import { decodeTyre, isAfter, type CivilDate, type DecodedTyre } from '../decoder';
+import { decodeTyre, isAfter, type CivilDate, type DecodedTyre } from '../decoder/index.js';
 
 export const POSITIONS = ['fl', 'fr', 'rl', 'rr', 'sp'] as const;
 export type Position = (typeof POSITIONS)[number];

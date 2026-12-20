@@ -1,4 +1,4 @@
-import { READER, readsEnabled } from '../server/settings';
+import { READER, readsEnabled } from '../server/settings.js';
 
 export default {
   fetch: (): Response =>
