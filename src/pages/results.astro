@@ -1,0 +1,63 @@
+---
+import RunTable from '../components/results/RunTable.astro';
+import SeenAndNot from '../components/results/SeenAndNot.astro';
+import StreetRunReport from '../components/results/StreetRunReport.astro';
+import Base from '../layouts/Base.astro';
+import { GATE_RUNS, gatePhoto, STREET_RUN } from '../lib/evidence';
+
+const allPhotos = [...(GATE_RUNS[0]?.photos ?? []), ...(STREET_RUN?.photos ?? [])];
+---
+
+<Base
+  title="Results: Tyre Birthday"
+  description="What the reader got right and wrong on real tyres, with a photo of every miss."
+>
+  <main class="gutter results">
+    {
+      STREET_RUN ? (
+        <StreetRunReport run={STREET_RUN} />
+      ) : (
+        <>
+          <h1>Results</h1>
+          <p>The street run has not been recorded yet.</p>
+        </>
+      )
+    }
+    {
+      GATE_RUNS.map((run) => (
+        <section>
+          <h2>The first {run.photos.length} photos</h2>
+          <p>
+            These decided how far the app trusts a photo read. The reader got{' '}
+            {run.score.correct} of {run.score.dated} dated tyres right. Model {run.model}, prompt{' '}
+            {run.promptVersion}.
+          </p>
+          <RunTable
+            photos={run.photos}
+            photoFor={gatePhoto}
+            caption="One row for each photo, in the order they were taken."
+          />
+        </section>
+      ))
+    }
+    <SeenAndNot photos={allPhotos} />
+  </main>
+</Base>
+
+<style>
+  .results {
+    padding-block: 24px 64px;
+  }
+
+  .results :global(section) {
+    margin-top: 48px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  p {
+    max-width: 68ch;
+  }
+</style>

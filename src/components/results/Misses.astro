@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { StreetRun } from '../../../shared/types/evidence';
+import { isMiss, returnedWords, shownWords, streetPhoto, truthWords } from '../../lib/evidence';
+
+interface Props {
+  run: StreetRun;
+}
+
+const { run } = Astro.props;
+const misses = run.photos.filter(isMiss);
+---
+
+<section>
+  <h2>Every miss</h2>
+  {misses.length === 0 && <p>There were none in this run.</p>}
+  {
+    misses.map((photo) => (
+      <figure>
+        <Image
+          src={streetPhoto(photo.id)}
+          alt={`Sidewall of tyre ${photo.id}`}
+          widths={[720, 1440]}
+          sizes="(min-width: 1024px) 720px, 100vw"
+        />
+        <figcaption>
+          <b>Tyre {photo.id}.</b> By eye: {truthWords(photo)}. The reader said:{' '}
+          {returnedWords(photo)}. The app shows: {shownWords(photo, run.mode)}
+        </figcaption>
+      </figure>
+    ))
+  }
+</section>
+
+<style>
+  h2 {
+    font-size: 26px;
+  }
+
+  figure {
+    max-width: 720px;
+    margin: 24px 0 0;
+  }
+
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 8px;
+  }
+</style>

@@ -1,0 +1,141 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { RunPhoto } from '../../../shared/types/evidence';
+import {
+  confidenceWords,
+  outcomeWords,
+  returnedWords,
+  secondsWords,
+  truthWords,
+} from '../../lib/evidence';
+
+interface Props {
+  photos: (RunPhoto & { place?: string })[];
+  photoFor: (id: string) => ImageMetadata;
+  caption: string;
+}
+
+const { photos, photoFor, caption } = Astro.props;
+const hasPlaces = photos.some(({ place }) => place);
+---
+
+<table>
+  <caption>{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Tyre</th>
+      <th scope="col">Photo</th>
+      {hasPlaces && <th scope="col">Where</th>}
+      <th scope="col">Wheel</th>
+      <th scope="col">By eye</th>
+      <th scope="col">Reader said</th>
+      <th scope="col">Confidence</th>
+      <th scope="col">Outcome</th>
+      <th scope="col">Seconds</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      photos.map((photo) => (
+        <tr>
+          <th scope="row" data-label="Tyre">
+            {photo.id}
+          </th>
+          <td class="photo">
+            <Image src={photoFor(photo.id)} alt={`Tyre ${photo.id}`} width={160} />
+          </td>
+          {hasPlaces && <td data-label="Where">{photo.place}</td>}
+          <td data-label="Wheel">{photo.mounted}</td>
+          <td data-label="By eye">{truthWords(photo)}</td>
+          <td data-label="Reader said">{returnedWords(photo)}</td>
+          <td data-label="Confidence">{confidenceWords(photo)}</td>
+          <td data-label="Outcome">{outcomeWords(photo)}</td>
+          <td data-label="Seconds">{secondsWords(photo.ms)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  caption {
+    padding-bottom: 8px;
+    color: var(--grey-700);
+    text-align: left;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  .photo :global(img) {
+    display: block;
+    width: 80px;
+    height: auto;
+  }
+
+  @media (max-width: 1023px) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr,
+    tbody,
+    table,
+    caption {
+      display: block;
+    }
+
+    tr {
+      position: relative;
+      padding-block: 12px;
+      border-top: 1px solid var(--grey-300);
+    }
+
+    tbody th,
+    td {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      padding-right: 92px;
+    }
+
+    [data-label]::before {
+      color: var(--grey-700);
+      font-weight: 400;
+      content: attr(data-label);
+    }
+
+    .photo {
+      position: absolute;
+      top: 12px;
+      right: 0;
+      display: block;
+      padding: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    th,
+    td {
+      padding: 8px 16px 8px 0;
+      border-top: 1px solid var(--grey-300);
+    }
+
+    thead th {
+      border-top: 0;
+      border-bottom: var(--border);
+    }
+  }
+</style>

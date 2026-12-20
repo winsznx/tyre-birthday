@@ -1,0 +1,81 @@
+---
+import type { RunPhoto } from '../../../shared/types/evidence';
+
+interface Props {
+  photos: RunPhoto[];
+}
+
+const { photos } = Astro.props;
+const count = (matches: (photo: RunPhoto) => boolean) => photos.filter(matches).length;
+
+const seen = [
+  [count(({ mounted }) => mounted === 'fitted'), 'Tyres fitted on a vehicle'],
+  [count(({ mounted }) => mounted === 'loose'), 'Loose tyres'],
+  [count(({ light }) => light === 'day'), 'Photos by day'],
+  [count(({ light }) => light === 'night'), 'Photos at night'],
+  [count(({ trueCode }) => trueCode === 'none-on-this-side'), 'Sidewalls with no date on them'],
+  [count(({ trueCode }) => /^\d{3}$/.test(trueCode)), 'Tyres with three-digit codes'],
+].filter(([n]) => n !== 0);
+
+const notSeen = [
+  'Wet tyres and rain',
+  'Truck and motorcycle tyres',
+  'Tyres with painted or scraped codes',
+  'iPhone Safari camera capture',
+  'Mobile networks nobody tried',
+  ...(photos.some(({ trueCode }) => /^\d{3}$/.test(trueCode))
+    ? []
+    : ['Tyres with three-digit codes']),
+];
+---
+
+<section>
+  <h2>Seen and not seen</h2>
+  <div>
+    <div>
+      <h3>Seen</h3>
+      <ul>
+        {seen.length === 0 && <li>Nothing yet. No run has been recorded.</li>}
+        {
+          seen.map(([n, what]) => (
+            <li>
+              {what}: {n}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h3>Not seen</h3>
+      <ul>{notSeen.map((what) => <li>{what}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 {
+    font-size: 26px;
+  }
+
+  h3 {
+    margin: 16px 0 0;
+    font: 600 17px/24px var(--font-text);
+  }
+
+  ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+
+  @media (min-width: 768px) {
+    div > div {
+      flex: 1;
+    }
+
+    section > div {
+      display: flex;
+      gap: 48px;
+      max-width: 800px;
+    }
+  }
+</style>

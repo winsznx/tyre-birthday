@@ -1,0 +1,95 @@
+---
+import type { StreetRun } from '../../../shared/types/evidence';
+import { secondsWords, streetPhoto } from '../../lib/evidence';
+import Misses from './Misses.astro';
+import RunTable from './RunTable.astro';
+
+interface Props {
+  run: StreetRun;
+}
+
+const { run } = Astro.props;
+const { dated, correct, wrong, missed } = run.score;
+const day = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Africa/Lagos' });
+const headline = [
+  [run.tyres, 'tyres photographed'],
+  [`${dated} of ${run.tyres}`, 'had a date a person could read in the photo'],
+  [`${correct} of ${dated}`, 'read correctly'],
+  [`${wrong} of ${dated}`, 'read with a wrong digit'],
+  [`${missed} of ${dated}`, 'where the reader found no code'],
+];
+---
+
+<p class="label">Street run</p>
+<h1>{run.tyres} tyres read {run.placePhrase}. Every miss is on the page.</h1>
+<dl>
+  {
+    headline.map(([value, what]) => (
+      <div>
+        <dt>{what}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+</dl>
+<p>
+  {day.format(new Date(run.ranAt))}. Android phone, flash on, one photo per tyre. Model {run.model},
+  prompt {run.promptVersion}. Half the reads took {secondsWords(run.medianMs)} seconds or less.
+</p>
+
+<section>
+  <h2>What the dates say</h2>
+  <p>
+    {run.pastLine} of the {run.decoded} tyres we could date were past FRSC's four-year line. This is a
+    street sample from a few stands.
+  </p>
+</section>
+
+<section>
+  <h2>Every tyre</h2>
+  <RunTable photos={run.photos} photoFor={streetPhoto} caption="One row for each tyre in the run." />
+</section>
+
+<Misses run={run} />
+
+<style>
+  h1 {
+    max-width: 22ch;
+    margin-top: 8px;
+  }
+
+  .label {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  dl {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dd {
+    margin: 0;
+    font: 700 48px/1 var(--font-claim);
+  }
+
+  @media (min-width: 1024px) {
+    dl {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+    }
+
+    dl div {
+      justify-content: flex-end;
+    }
+  }
+</style>
