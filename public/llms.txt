@@ -1,0 +1,20 @@
+# Tyre Birthday
+
+> Tyre Birthday reads the date code on a tyre's sidewall and tells you the week it was made.
+
+The last four digits of the DOT code are a week and a year: 2319 is week 23 of 2019. A vision model finds them in one photo, a person confirms them, and plain arithmetic gives the age. The card shows that age against FRSC's four-year line and the makers' range of five to ten years. It gives no verdict on the tyre.
+
+## Pages
+
+- [Method](/method): how the age is worked out, where each number comes from, what happens to photos
+- [Results](/results): what the reader got right and wrong on real tyres
+- [Full text](/llms-full.txt): the README and the method page as plain text
+
+## Source
+
+- [Repository](https://github.com/winsznx/tyre-birthday): code, tests and evidence files
+
+## API
+
+- `POST /api/read` takes a JPEG from a page on the same host and answers with the digits it found
+- `GET /api/health` reports the model, the prompt version and the build
